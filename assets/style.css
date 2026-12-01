@@ -11,8 +11,8 @@
   --ink: #4a3a2f;           /* light cocoa */
   --muted: #85776a;
   --line: rgba(74, 58, 47, .12);
-  --accent: #ad6d4f;        /* light clay */
-  --accent2: #dcc0a0;       /* sand */
+  --accent: #b5502d;        /* warm terracotta (a touch livelier than before: was #ad6d4f) */
+  --accent2: #e8a15a;       /* amber glow (was sand #dcc0a0) */
   --soft: #f6efe6;
   --serif: "Fraunces", Georgia, "Times New Roman", serif;
   --sans: "Work Sans", system-ui, -apple-system, "Segoe UI", sans-serif;
