@@ -1,7 +1,60 @@
-<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-hidden="true"><defs><linearGradient id="g" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#f8f1e8"/><stop offset="1" stop-color="#ebdac6"/></linearGradient></defs>
-<rect width="1600" height="900" fill="url(#g)"/>
-<circle cx="1420" cy="120" r="260" fill="#ffffff" opacity=".35"/><circle cx="150" cy="800" r="300" fill="#dcc0a0" opacity=".25"/><rect x="170" y="200" width="760" height="270" rx="70" fill="#fff" stroke="#4a3a2f" stroke-width="8"/><path d="M270 470 L240 560 L360 470Z" fill="#fff" stroke="#4a3a2f" stroke-width="8" stroke-linejoin="round"/>
-<circle cx="440" cy="335" r="36" fill="#ad6d4f" opacity=".45"/><circle cx="550" cy="335" r="36" fill="#ad6d4f" opacity=".75"/><circle cx="660" cy="335" r="36" fill="#ad6d4f"/>
-<rect x="520" y="620" width="560" height="150" rx="60" fill="#4a3a2f" opacity=".88"/><rect x="590" y="665" width="330" height="18" rx="9" fill="#f8f1e8" opacity=".85"/><rect x="590" y="705" width="210" height="18" rx="9" fill="#f8f1e8" opacity=".85"/>
-<circle cx="1230" cy="400" r="190" fill="#fff" stroke="#4a3a2f" stroke-width="16"/><rect x="1195" y="170" width="70" height="30" rx="8" fill="#4a3a2f"/><rect x="1215" y="200" width="30" height="22" fill="#4a3a2f"/>
-<path d="M1230 400 L1230 270 A130 130 0 0 1 1340 330Z" fill="#ad6d4f" opacity=".35"/><line x1="1230" y1="400" x2="1316" y2="318" stroke="#4a3a2f" stroke-width="14" stroke-linecap="round"/><circle cx="1230" cy="400" r="18" fill="#4a3a2f"/></svg>
+<svg xmlns="http://www.w3.org/2000/svg" viewBox="0 0 1600 900" role="img" aria-label="A chat reply loading: placeholder lines shimmer while the response is pending, then the first words appear">
+  <!-- Response Latency thumbnail. Loop (8 s): the reply is pending (shimmering placeholder lines) -> the first words appear. CSS only. -->
+  <defs>
+    <linearGradient id="bg" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#fff8ee"/><stop offset="1" stop-color="#fadeb8"/></linearGradient>
+    <linearGradient id="spark" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#e8a15a"/><stop offset="1" stop-color="#b5502d"/></linearGradient>
+    <linearGradient id="glint" x1="0" y1="0" x2="1" y2="0"><stop offset="0" stop-color="#e8a15a" stop-opacity="0"/><stop offset=".5" stop-color="#e8a15a" stop-opacity=".75"/><stop offset="1" stop-color="#e8a15a" stop-opacity="0"/></linearGradient>
+    <filter id="blur"><feGaussianBlur stdDeviation="70"/></filter>
+    <filter id="shadow" x="-10%" y="-10%" width="120%" height="130%"><feDropShadow dx="0" dy="18" stdDeviation="22" flood-color="#4a3a2f" flood-opacity=".28"/></filter>
+    <clipPath id="b1"><rect x="270" y="385" width="1020" height="42" rx="21"/></clipPath>
+    <clipPath id="b2"><rect x="270" y="455" width="900" height="42" rx="21"/></clipPath>
+    <clipPath id="b3"><rect x="270" y="525" width="600" height="42" rx="21"/></clipPath>
+  </defs>
+  <style>
+    .pending { animation: pending 8s infinite; }
+    .answer  { animation: answer 8s infinite; opacity: 0; }
+    .glint   { animation: sweep 1.6s linear infinite; }
+    .spark   { animation: pulse 1.6s ease-in-out infinite; transform-box: fill-box; transform-origin: center; }
+    .caret   { animation: blink 1s steps(1) infinite; }
+    @keyframes pending { 0%,66% {opacity:1} 72%,100% {opacity:0} }
+    @keyframes answer  { 0%,68% {opacity:0} 76%,94% {opacity:1} 100% {opacity:0} }
+    @keyframes sweep   { from {transform:translateX(-400px)} to {transform:translateX(1300px)} }
+    @keyframes pulse   { 0%,100% {transform:scale(.88)} 50% {transform:scale(1.08)} }
+    @keyframes blink   { 50% {opacity:0} }
+    @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .pending{opacity:1} .answer{opacity:0} }
+    text { font-family: "Work Sans", "Helvetica Neue", Arial, sans-serif; }
+  </style>
+  <rect width="1600" height="900" fill="url(#bg)"/>
+  <circle cx="1450" cy="100" r="330" fill="#e8a15a" opacity=".28" filter="url(#blur)"/>
+  <circle cx="100" cy="900" r="330" fill="#b5502d" opacity=".2" filter="url(#blur)"/>
+  <rect x="150" y="70" width="1300" height="660" rx="30" fill="#fff" filter="url(#shadow)"/>
+  <circle cx="205" cy="114" r="9" fill="#e9a29a"/><circle cx="235" cy="114" r="9" fill="#f2cf8a"/><circle cx="265" cy="114" r="9" fill="#a9d4a3"/>
+
+  <!-- the user's message -->
+  <rect x="640" y="160" width="760" height="92" rx="46" fill="#f6e3d3"/>
+  <text x="680" y="219" font-size="40" fill="#4a3a2f">How do I politely decline a meeting?</text>
+
+  <!-- assistant sparkle -->
+  <path class="spark" d="M300 165 C306 205 315 214 355 220 C315 226 306 235 300 275 C294 235 285 226 245 220 C285 214 294 205 300 165 Z" fill="url(#spark)" transform="translate(-30,135)"/>
+
+  <!-- placeholder lines while waiting -->
+  <g class="pending">
+    <rect x="270" y="385" width="1020" height="42" rx="21" fill="#f1e7dc"/>
+    <rect x="270" y="455" width="900" height="42" rx="21" fill="#f1e7dc"/>
+    <rect x="270" y="525" width="600" height="42" rx="21" fill="#f1e7dc"/>
+    <g clip-path="url(#b1)"><rect class="glint" x="0" y="385" width="320" height="42" fill="url(#glint)"/></g>
+    <g clip-path="url(#b2)"><rect class="glint" x="0" y="455" width="320" height="42" fill="url(#glint)" style="animation-delay:.15s"/></g>
+    <g clip-path="url(#b3)"><rect class="glint" x="0" y="525" width="320" height="42" fill="url(#glint)" style="animation-delay:.3s"/></g>
+    <rect class="caret" x="272" y="605" width="5" height="42" rx="2" fill="#b5502d"/>
+  </g>
+
+  <!-- the reply once it starts -->
+  <g class="answer" font-size="44" fill="#4a3a2f">
+    <text x="270" y="420">Keep it short, warm and specific. Try:</text>
+    <text x="270" y="490">“Thanks for the invite. I can’t make it,</text>
+    <text x="270" y="560">but I’d love a summary afterward.”</text>
+  </g>
+
+  <rect x="60" y="768" width="530" height="92" rx="46" fill="#b5502d"/>
+  <text x="98" y="832" font-size="50" font-weight="700" fill="#fff">Response latency</text>
+</svg>
