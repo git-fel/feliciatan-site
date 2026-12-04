@@ -32,7 +32,7 @@
 
   <!-- the user's message -->
   <rect x="640" y="160" width="760" height="92" rx="46" fill="#f6e3d3"/>
-  <text x="680" y="219" font-size="40" fill="#4a3a2f">How do I politely decline a meeting?</text>
+  <text x="680" y="219" font-size="40" fill="#4a3a2f">Write a slogan for PeerLink</text>
 
   <!-- assistant sparkle -->
   <path class="spark" d="M300 165 C306 205 315 214 355 220 C315 226 306 235 300 275 C294 235 285 226 245 220 C285 214 294 205 300 165 Z" fill="url(#spark)" transform="translate(-30,135)"/>
@@ -50,9 +50,9 @@
 
   <!-- the reply once it starts -->
   <g class="answer" font-size="44" fill="#4a3a2f">
-    <text x="270" y="420">Keep it short, warm and specific. Try:</text>
-    <text x="270" y="490">“Thanks for the invite. I can’t make it,</text>
-    <text x="270" y="560">but I’d love a summary afterward.”</text>
+    <text x="270" y="420">Here are a few options:</text>
+    <text x="270" y="490">1. “Group projects, without the chaos.”</text>
+    <text x="270" y="560">2. “Study together. Stay on track.”</text>
   </g>
 
   <rect x="60" y="768" width="530" height="92" rx="46" fill="#b5502d"/>
