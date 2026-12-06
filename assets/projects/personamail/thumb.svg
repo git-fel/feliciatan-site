@@ -96,6 +96,7 @@
       91.36% {opacity:0}
       100.00% {opacity:0}
     }
+   
     @media (prefers-reduced-motion: reduce) { * { animation: none !important; } .chip.first { opacity: 1; } }
   </style>
   <rect width="1600" height="900" fill="url(#bg)"/>
